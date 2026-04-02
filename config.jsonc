@@ -1,0 +1,110 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 27,
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode",
+        "sway/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "network",
+        "bluetooth",
+        "temperature",
+        "backlight",
+        "pulseaudio",
+        "battery",
+        "tray",
+        "custom/power"
+    ],
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "disable-markup": true,
+        "format": "{index}"
+    },
+    "sway/window": {
+        "format": "{}",
+        "max-length": 60
+    },
+    "tray": {
+        "icon-size": 18,
+        "spacing": 15
+    },
+    "clock": {
+        "format": "{:%a %b %e  %I:%M %p}",
+        "interval": 30
+    },
+    "battery": {
+        "bat": "BAT0",
+        "states": {
+            "full": 99,
+            "good": 98,
+            "normal": 98,
+            "warning": 20,
+            "critical": 20
+        },
+        "format": "{icon} {capacity}%",
+        "format-good": "{icon} {capacity}%",
+        "format-full": " {capacity}%",
+        "format-charging": " {capacity}%",   // ⚡ charging icon
+        "format-icons": [
+            "",
+            "",
+            "",
+            "",
+            ""
+        ],
+        "interval": 30
+    },
+    "network": {
+        "interface": "wlan0",
+        "format-wifi": "  {essid} ({signalStrength}%)",
+        "format-disconnected": "睊   Disconnected",
+        "interval": 20
+    },
+    "temperature": {
+        "thermal-zone": 0,
+        "format": "{icon} {temperatureC}°C",
+        "format-icons": [
+            ""
+        ],
+        "interval": 30
+    },
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon}  {percent}%",
+        "format-icons": [
+            "󰃞",
+            "󰃟",
+            "󰃠"
+        ],
+        "interval": 60
+    },
+    "pulseaudio": {
+        "format": "{volume}%",
+        "format-bluetooth": "  {volume}%",
+        "format-muted": "婢Mute",
+        "interval": 60,
+        "format-icons": {
+            "default": [
+                ""
+            ]
+        },
+        "on-click": "blueman-manager"
+    },
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "wlogout"
+    },
+    "bluetooth": {
+      "format": " {status}",
+      "format-connected": " {device_alias} {device_battery_percentage}%",
+      "tooltip-format": "{device_alias}",
+      "max-length": 30,
+      "on-click": "blueman-manager"
+  }
+}
